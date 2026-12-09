@@ -8,7 +8,7 @@ const profile = {
   location: "Minna, Niger State, Nigeria",
   headline: "Backend engineer for health information systems.",
   intro:
-    "I build and maintain electronic medical records, reporting pipelines and DHIS2 integrations for HIV programmes and digital health platforms in Nigeria. Most of my code is Java, C# and Rust on PostgreSQL.",
+    "I build and maintain electronic medical records, reporting pipelines and DHIS2 integrations for health programmes and digital health platforms in Nigeria. Most of my code is Java, C# and Rust on PostgreSQL.",
   resumeFile: "Nzeh-Daniel-Akujobi-CV-Backend-Engineer.pdf",
   email: "nzehdaniel@gmail.com",
   phone: "+234 806 563 1069",
