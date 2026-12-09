@@ -575,6 +575,7 @@ a {
   }
 
   a {
+    padding: 8px 0;
     overflow-wrap: anywhere;
     text-decoration-color: var(--mark);
     text-underline-offset: 4px;
@@ -590,7 +591,12 @@ a {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
+  }
+
+  a {
+    padding: 10px 0;
   }
 }
 
@@ -614,8 +620,26 @@ a {
     font-size: 16px;
   }
 
+  html {
+    scroll-padding-top: 112px;
+  }
+
+  /* the section links drop to their own row under the name */
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-top: 8px;
+  }
+
   .site-nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+
+    a {
+      padding: 12px 0;
+    }
   }
 
   .hero {
