@@ -1,413 +1,346 @@
-/* Change this file to get your personal Portfolio */
+/* All the words on the site live here. Edit this file to change the content. */
 
-// To change portfolio colors globally go to the  _globalColor.scss file
-
-import emoji from "react-easy-emoji";
-import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
-
-// Splash Screen
-
-const splashScreen = {
-  enabled: true, // set false to disable splash screen
-  animation: splashAnimation,
-  duration: 2000 // Set animation duration as per your animation
-};
-
-// Summary And Greeting Section
-
-const illustration = {
-  animated: true // Set to false to use static SVG
-};
-
-const greeting = {
-  username: "Nzeh Daniel Akujobi",
-  title: "Hi all, I'm AKUJOBI",
-  subTitle: emoji(
-    "A passionate Full Stack Developer 🚀 with hands-on experience building Web and Mobile applications using JavaScript, React.js, Node.js, React Native, Java, Spring Boot — and working across health tech, EMRs, biometrics, and more."
-  ),  
-  resumeLink:
-    "https://drive.google.com/file/d/11a-QApfk6rs9V2tUs7jPYv38pxzrl5IY/view?usp=drive_link", // Set to empty to hide the button
-  displayGreeting: true // Set false to hide this section, defaults to true
-};
-
-// Social Media Links
-
-const socialMediaLinks = {
+const profile = {
+  name: "Nzeh Daniel Akujobi",
+  shortName: "Nzeh Daniel",
+  role: "Backend Engineer",
+  field: "Health information systems",
+  location: "Minna, Niger State, Nigeria",
+  headline: "Backend engineer for health information systems.",
+  intro:
+    "I build and maintain electronic medical records, reporting pipelines and DHIS2 integrations for HIV programmes and digital health platforms in Nigeria. Most of my code is Java, C# and Rust on PostgreSQL.",
+  resumeFile: "Nzeh-Daniel-Akujobi-CV-Backend-Engineer.pdf",
+  email: "nzehdaniel@gmail.com",
+  phone: "+234 806 563 1069",
   github: "https://github.com/NZEHAKUJOBI",
   linkedin: "https://www.linkedin.com/in/nzeh-daniel-6128a9128/",
-  gmail: "nzehakujobi@gmai.com",
-  gitlab: "https://gitlab.com/NZEHAKUJOBI",
-  // facebook: "https://www.facebook.com/NzehDaniel",
-  // medium: "https://medium.com/",
-  // stackoverflow: "https://stackoverflow.com",
-  // Instagram, Twitter and Kaggle are also supported in the links!
-  // To customize icons and social links, tweak src/components/SocialMedia
-  display: true // Set true to display this section, defaults to false
+  available: true
 };
 
-// Skills Section
+const facts = [
+  {value: "7 yrs", label: "in health informatics"},
+  {value: "30+", label: "facilities supported on RISE"},
+  {value: "3", label: "main languages: Java, C#, Rust"}
+];
 
-const skillsSection = {
-  title: "What I do",
-  subTitle: "HEALTH TECH ENTHUSIAST & FULL STACK DEVELOPER TRANSFORMING IDEAS INTO IMPACTFUL SOLUTIONS",
-  skills: [
-    emoji("⚡ Design and develop scalable web applications for health informatics and data systems"),
-    emoji("⚡ Integrate electronic medical records (EMR), biometric systems, and reporting tools"),
-    emoji("⚡ Maintain and troubleshoot backend systems using Node.js, Python, and PostgreSQL"),
-    emoji("⚡ Collaborate with health facilities to support data-driven decision-making"),
-    emoji("⚡ Implement secure authentication and role-based access controls in web platforms"),
-    emoji("⚡ Provide technical support, training, and deployment for software and hardware systems")
-  ],
+// The path a patient record takes through the systems I work on.
+const pipeline = [
+  {
+    step: "Capture",
+    title: "Facility EMR",
+    detail:
+      "LAMIS 3 and LAMISPlus: registration, HTS, ART, pharmacy, biometrics"
+  },
+  {
+    step: "Check",
+    title: "Validation and sync",
+    detail: "Duplicate clean-up, migration checks, facility to central sync"
+  },
+  {
+    step: "Report",
+    title: "National reporting",
+    detail:
+      "Quarterly PEPFAR reports, DATIM flat files, NDR XML, DHIS2 data sets"
+  },
+  {
+    step: "Use",
+    title: "Dashboards",
+    detail: "Programme indicators in React, Power BI and Superset"
+  }
+];
 
+const focus = [
+  {
+    title: "EMR development",
+    body: "Features, fixes and releases for LAMIS 3 and LAMISPlus, the EMRs used across Nigeria's HIV programme: clinical forms, regimens, biometrics and data migration."
+  },
+  {
+    title: "Programme reporting",
+    body: "A quarterly PEPFAR reporting system that calculates the indicators and builds the DATIM flat file, plus RADET and NDR XML work inside the EMRs."
+  },
+  {
+    title: "DHIS2 integration",
+    body: "Services that map source data to DHIS2 data elements and org units, dry-run every push, send on a schedule and read the values back to confirm them."
+  },
+  {
+    title: "Reporting dashboards",
+    body: "APIs and front ends that put DHIS2 and EMR indicators in front of programme managers, with role-based access by state, facility and lab."
+  }
+];
 
+const projects = [
+  {
+    name: "LAMIS 3",
+    kind: "EMR development",
+    context: "Jhpiego RISE project, 2022 to 2023",
+    summary:
+      "Feature and maintenance work on the Java EMR used at supported HIV treatment facilities in Taraba State.",
+    points: [
+      "Changed the RADET report and added an archived-services path so quarterly treatment figures stay correct after clean-up",
+      "Wrote the biometric duplicate clean-up and hospital number normalisation used before data migration",
+      "Added the 3HP regimen, TPT completion, TLD as second line and paediatric second-line regimens",
+      "Rebuilt the HTS client details page with next-of-kin fields and input validation, and added PrEP and GeneXpert sample entries",
+      "Loaded TBA and spoke-site data, upgraded versions and wrote the setup guide"
+    ],
+    stack: ["Java", "JSP", "SQL", "NDR XSD"]
+  },
+  {
+    name: "LAMISPlus",
+    kind: "EMR modules and NDR reporting",
+    context: "Jhpiego RISE and HSCL, 2022 to 2026",
+    summary:
+      "Module development, deployment and support for the Spring Boot and React EMR that replaced LAMIS 3.",
+    points: [
+      "Supported the NDR module that generates patient, HTS, HIV, biometric and PMTCT XML for the National Data Repository",
+      "Ran EMR to NDR concurrence checks and fixed the data differences they found",
+      "Led LAMIS 3 to LAMISPlus migrations and reconciled records across databases with SQL",
+      "Deployed updates and the central sync client across 30+ facilities"
+    ],
+    stack: ["Java", "Spring Boot", "React", "PostgreSQL"]
+  },
+  {
+    name: "Quarterly Report",
+    kind: "PEPFAR quarterly reporting system",
+    context: "HSCL, Dec 2025 to Apr 2026",
+    summary:
+      "A web system that turns EMR line lists into the quarterly PEPFAR indicator report and the DATIM flat file, so the figures are calculated the same way every quarter.",
+    points: [
+      "Imports RADET, HTS, HTS Index, PMTCT, PrEP, AHD and EAC line lists from Excel and CSV, with validation and import feedback",
+      "Calculates treatment, testing, prevention and viral suppression indicators, including TX_CURR, TX_ML, TX_TB, TB_STAT, TB_PREV, CXCA_SCRN, PMTCT and EID, by age band and sex",
+      "Maps each result to its DATIM data element and category option combo, with facility mapping",
+      "Generates the DATIM flat file as a background job, with status tracking and a download history",
+      "JWT sign-in with roles, rate limiting and a review step before submission"
+    ],
+    stack: ["C#", "ASP.NET Core", "EF Core", "PostgreSQL", "React", "Docker"]
+  },
+  {
+    name: "Mobihealth mobiDashboard",
+    kind: "DHIS2 integration for mobile health",
+    context: "Telehealth platform, 2026",
+    summary:
+      "A reporting workspace that sends telehealth and primary health centre data to DHIS2 safely, plus the management dashboard around it.",
+    points: [
+      "Every push runs as a dry run first and must pass a live gate before anything is sent",
+      "Versioned indicator definitions replaced hard-coded SQL, with parity tests against the old queries",
+      "Data set and data element builder with sex and age-band breakdowns; unknown values are counted separately and never sent",
+      "A mapping is marked Verified only when every org unit, data element and category option combo exists in DHIS2",
+      "Monthly and weekly schedules with lease-based claiming so nothing is sent twice, and a read-back check on sent jobs",
+      "Deployed the DHIS2 server itself with Docker"
+    ],
+    stack: ["C#", "ASP.NET Core 8", "EF Core", "PostgreSQL", "React", "Docker"]
+  },
+  {
+    name: "Programme dashboards",
+    kind: "Dashboards for DHIS2 and EMR reporting",
+    context: "Jhpiego, HSCL and independent work, 2021 to 2026",
+    summary:
+      "Dashboards that turn routine programme data into something managers can act on.",
+    points: [
+      "EID Dashboard: Early Infant Diagnosis sample tracking with super admin, state admin, facility and lab roles",
+      "Indicator dashboards and data summaries over DHIS2 and LAMISPlus data for state and facility teams",
+      "Power BI performance dashboards used in RISE programme review meetings",
+      "Partner consultation performance and referral tracking on the Mobihealth dashboard"
+    ],
+    stack: ["Node.js", "React", "Power BI", "DHIS2", "SQL"]
+  },
+  {
+    name: "Biometric attendance system",
+    kind: "Fingerprint attendance and reporting",
+    context: "Built for Jhpiego RISE, maintained since",
+    summary:
+      "A desktop attendance application with fingerprint capture, a reporting service and a web dashboard.",
+    points: [
+      "Spring Boot application with SecuGen fingerprint capture and matching",
+      "ASP.NET Core report service with background jobs and database migrations",
+      "React dashboard with state filters and charts"
+    ],
+    stack: ["Java", "Spring Boot", "C#", "ASP.NET Core", "React"]
+  },
+  {
+    name: "DSA Tool",
+    kind: "Data strategy assessment platform",
+    context: "Data Factory Global, 2026",
+    summary:
+      "An assessment, scoring and recommendations tool rebuilt from scratch with a Rust API.",
+    points: [
+      "Rust workspace split into api, domain, db, scoring, reports, jobs and a command-line binary",
+      "Axum and SQLx on PostgreSQL, with a React and TypeScript front end",
+      "Container image built in CI and deployed with Dokploy"
+    ],
+    stack: ["Rust", "Axum", "SQLx", "PostgreSQL", "TypeScript"]
+  }
+];
 
-  /* Make Sure to include correct Font Awesome Classname to view your icon
-https://fontawesome.com/icons?d=gallery */
+const moreWork = [
+  {
+    name: "MegaWatt dashboard pipeline",
+    detail:
+      "Data platform with Airflow, Spark, Superset and MinIO behind Keycloak sign-in, with scheduled SQL transformations for data stewards."
+  },
+  {
+    name: "TallyRoom",
+    detail:
+      "Election results collation: .NET services with SignalR live updates on PostgreSQL, plus Python scraping and OCR."
+  },
+  {
+    name: "DataWeaver",
+    detail:
+      "Dataset marketplace built as C# services: API, file processing, crawler, payments and notifications."
+  },
+  {
+    name: "MyStar Tracker API",
+    detail: "ASP.NET Core backend for a school transport tracking product."
+  }
+];
 
-  softwareSkills: [
-    {
-      skillName: "html-5",
-      fontAwesomeClassname: "fab fa-html5"
-    },
-    {
-      skillName: "css3",
-      fontAwesomeClassname: "fab fa-css3-alt"
-    },
-    {
-      skillName: "sass",
-      fontAwesomeClassname: "fab fa-sass"
-    },
-    {
-      skillName: "JavaScript",
-      fontAwesomeClassname: "fab fa-js"
-    },
-    {
-      skillName: "reactjs",
-      fontAwesomeClassname: "fab fa-react"
-    },
-    {
-      skillName: "nodejs",
-      fontAwesomeClassname: "fab fa-node"
-    },
-    {
-      skillName: "swift",
-      fontAwesomeClassname: "fab fa-swift"
-    },
-    {
-      skillName: "npm",
-      fontAwesomeClassname: "fab fa-npm"
-    },
-    {
-      skillName: "sql-database",
-      fontAwesomeClassname: "fas fa-database"
-    },
-    {
-      skillName: "aws",
-      fontAwesomeClassname: "fab fa-aws"
-    },
-    {
-      skillName: "firebase",
-      fontAwesomeClassname: "fas fa-fire"
-    },
-    {
-      skillName: "python",
-      fontAwesomeClassname: "fab fa-python"
-    },
-    {
-      skillName: "docker",
-      fontAwesomeClassname: "fab fa-docker"
-    }
-  ],
-  display: true // Set false to hide this section, defaults to true
-};
+const stack = [
+  {
+    group: "Languages",
+    primary: ["Java", "C#", "Rust"],
+    items: ["SQL", "TypeScript", "JavaScript", "Python"]
+  },
+  {
+    group: "Backend",
+    items: [
+      "Spring Boot",
+      "ASP.NET Core",
+      "Entity Framework Core",
+      "SignalR",
+      "Axum",
+      "SQLx",
+      "Node.js",
+      "REST APIs",
+      "JWT auth"
+    ]
+  },
+  {
+    group: "Health systems",
+    items: [
+      "DHIS2",
+      "LAMIS 3",
+      "LAMISPlus",
+      "NDR",
+      "NOMIS",
+      "RADET",
+      "Biometrics"
+    ]
+  },
+  {
+    group: "Data",
+    items: [
+      "PostgreSQL",
+      "MongoDB",
+      "Airflow",
+      "pandas",
+      "Power BI",
+      "Superset"
+    ]
+  },
+  {
+    group: "Delivery",
+    items: ["Docker", "Dokploy", "nginx", "Git", "Keycloak", "MinIO"]
+  }
+];
 
-// Education Section
+const experience = [
+  {
+    role: "Platform Developer (Analytics and Software Management)",
+    company: "Data Factory Global",
+    date: "Nov 2026 to present",
+    points: [
+      "Build and maintain backend services, databases and APIs in Rust and C#",
+      "Ship analytics features and dashboards, and manage releases and production deployments"
+    ]
+  },
+  {
+    role: "Health Informatics Officer",
+    company: "Health Systems Consult Limited (HSCL), Kebbi State",
+    date: "Sep 2025 to Oct 2026",
+    points: [
+      "Managed routine reporting on DHIS2 and LAMISPlus for supported facilities",
+      "Validated data across LAMISPlus, DHIS2 and biometric systems and followed discrepancies to resolution",
+      "Built the Quarterly Report system that calculates PEPFAR indicators and generates the DATIM flat file",
+      "Built dashboards to track programme indicators"
+    ]
+  },
+  {
+    role: "Backend Developer (remote)",
+    company: "MyStar Technologies",
+    date: "May 2025 to Sep 2025",
+    points: [
+      "Developed secure data services, SQL queries and reporting workflows in ASP.NET Core"
+    ]
+  },
+  {
+    role: "Freelance Software and Data Systems Consultant",
+    company: "Self-employed",
+    date: "Jan 2024 to present",
+    points: [
+      "Design reporting databases, dashboards and API integrations for healthcare and operational platforms"
+    ]
+  },
+  {
+    role: "Health Informatics Assistant",
+    company:
+      "Jhpiego (Johns Hopkins University affiliate), RISE Project, PEPFAR/USAID",
+    date: "Jan 2022 to Oct 2024",
+    points: [
+      "Developed and deployed LAMIS 3 and LAMISPlus updates and a biometric attendance application",
+      "Led data migrations and EMR to NDR concurrence work across 30+ facilities",
+      "Built Power BI dashboards; wrote SOPs and trained facility staff"
+    ]
+  },
+  {
+    role: "Strategic Information Optimizer",
+    company: "Jhpiego, RISE Project",
+    date: "Feb 2021 to Dec 2021",
+    points: [
+      "Prepared indicator dashboards and performance reports; ran data quality assessments"
+    ]
+  },
+  {
+    role: "Data Entry Specialist",
+    company: "Jhpiego, Taraba State",
+    date: "Oct 2019 to Dec 2020",
+    points: [
+      "Maintained and validated EMR records for routine HIV programme tracking"
+    ]
+  }
+];
 
-const educationInfo = {
-  display: true, // Set false to hide this section
-  schools: [
-    {
-      schoolName: "Airforce Institute of Technology, Kaduna",
-      logo: require("./assets/images/AFIT.png"), // Replace with actual logo path
-      subHeader: "Higher National Diploma in Computer Science",
-      duration: "January 2016 - December 2018",
-      desc: "Gained solid foundation in software development, networking, and database management.",
-      descBullets: [
-        "Completed project on health information systems and software engineering principles",
-        "Participated in tech-focused workshops and departmental innovations"
-      ]
-    }
-  ]
-};
+const education = [
+  {
+    title: "Higher National Diploma, Electrical and Electronic Engineering",
+    place: "Air Force Institute of Technology, Kaduna",
+    date: "2016 to 2018"
+  },
+  {
+    title: "National Diploma, Electrical and Electronics Engineering",
+    place:
+      "Our Saviour Institute of Science, Agriculture and Technology, Enugu",
+    date: "2013 to 2015"
+  }
+];
 
-// Your top 3 proficient stacks/tech experience
-
-const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
-  experience: [
-    {
-      Stack: "Frontend/Design", //Insert stack or technology you have experience in
-      progressPercentage: "70%" //Insert relative proficiency in percentage
-    },
-    {
-      Stack: "Backend",
-      progressPercentage: "90%"
-    },
-    {
-      Stack: "Programming",
-      progressPercentage: "70%"
-    }
-  ],
-  displayCodersrank: false // Set true to display codersrank badges section need to changes your username in src/containers/skillProgress/skillProgress.js:17:62, defaults to false
-};
-
-// Work experience section
-
-const workExperiences = {
-  display: true,
-  experience: [
-    {
-      role: "Health Informatics Assistant",
-      company: "Johns Hopkins University (JHPIEGO) - RISE Project (PEPFAR USAID)",
-      companylogo: require("./assets/images/jhpiego.jpg"), // Replace with actual logo path
-      date: "January 2022 – October 2024",
-      desc: "Health informatics support in developing and deploying electronic systems across health facilities in Taraba State.",
-      descBullets: [
-        "Designed, developed, and maintained EMRs (LAMIS, LAMISPlus) and biometric systems",
-        "Built interactive Power BI dashboards to visualize performance metrics",
-        "Led data migration projects and authored SOPs, manuals, and troubleshooting guides"
-      ]
-    },
-    {
-      role: "Strategic Information Optimizer",
-      company: "Johns Hopkins University (JHPIEGO)",
-      companylogo: require("./assets/images/jhpiego.jpg"),
-      date: "February 2021 – December 2021",
-      desc: "Data visualization and performance monitoring for improved project outcomes.",
-      descBullets: [
-        "Developed dashboards to support strategic decision-making",
-        "Led team training sessions on digital health tools and data systems",
-        "Ensured USAID/PEPFAR compliance through quality technical documentation"
-      ]
-    },
-    {
-      role: "Data Entry Specialist",
-      company: "Johns Hopkins University (JHPIEGO)",
-      companylogo: require("./assets/images/jhpiego.jpg"),
-      date: "October 2019 – December 2020",
-      desc: "Handled electronic medical records and contributed to data quality improvement.",
-      descBullets: [
-        "Managed daily updates of EMR data, ensuring high accuracy and reliability",
-        "Supported reporting and validation efforts for improved monitoring"
-      ]
-    }
-  ]
-};
-
-
-/* Your Open Source Section to View Your Github Pinned Projects
-To know how to get github key look at readme.md */
-
-const openSource = {
-  showGithubProfile: "true", // Set true or false to show Contact profile using Github, defaults to true
-  display: true // Set false to hide this section, defaults to true
-};
-
-// Some big projects you have worked on
-
-const bigProjects = {
-  title: "Big Projects",
-  subtitle: "Startups and Health Informatics Systems I Contributed to Technically",
-  projects: [
-    {
-      image: require("./assets/images/jhpiego.jpg"), // Replace with your real image path
-      projectName: "Case Management App",
-      projectDesc:
-        "A custom web-based tool designed to streamline HIV case management workflows, built for JHPIEGO under the RISE Project. I contributed to its backend development using Node.js and implemented biometric login features and data validation routines to ensure secure and efficient health service delivery.",
-      footerLink: [
-        {
-          name: "Visit Website",
-          // url: "https://casemanagement.rise.org" // Uncomment and replace if available
-        }
-      ]
-    },
-    {
-      image: require("./assets/images/freelancing.png"), // Replace with your real image path
-      projectName: "NGTechJobSite",
-      projectDesc:
-        "A job portal tailored for Nigerian tech talent. Designed and developed a scalable Node.js backend with MongoDB, integrated authentication using JWT, and implemented admin dashboard controls for posting and approving job listings. The platform aims to bridge the gap between tech job seekers and companies.",
-      footerLink: [
-        {
-          name: "Visit Website",
-          url: "http://nextu.se/" // Replace with actual project URL if different
-        }
-      ]
-    }
-  ],
-  display: true // Set to false to hide this section
-};
-
-// Achievement Section
-// Include certificates, talks etc
-const achievementSection = {
-  title: emoji("Achievements And Certifications 🏆"),
-  subtitle:
-    "Achievements, Certifications, Award Letters and Some Cool Stuff that I have done!",
-
-  achievementsCards: [
-    {
-      title: "M&E Fundamentals",
-      subtitle: "Completed training on Monitoring & Evaluation Fundamentals.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "Global Health eLearning Logo",
-      footerLink: []
-    },
-    {
-      title: "Data Quality",
-      subtitle: "Certification in Data Quality from Global Health eLearning Center.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "Global Health eLearning Logo",
-      footerLink: []
-    },
-    {
-      title: "Gender-Based Violence (GBV)",
-      subtitle: "Completed specialized training on GBV with JHPIEGO.",
-      image: require("./assets/images/jhpiego.jpg"),
-      imageAlt: "Jhpiego Logo",
-      footerLink: []
-    },
-    {
-      title: "Site Improvement Through Monitoring & Evaluation (SIMS)",
-      subtitle: "PEPFAR-led training on site-level M&E practices.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "PEPFAR Logo",
-      footerLink: []
-    },
-    {
-      title: "ArcGIS and GIS Training",
-      subtitle: "Hands-on GIS and spatial analysis training from Data Lead Africa.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "GIS Logo",
-      footerLink: []
-    },
-    {
-      title: "Power BI for Data Visualization",
-      subtitle: "Mastered Power BI for building dynamic dashboards and reports.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "Power BI Logo",
-      footerLink: []
-    },
-    {
-      title: "R Programming & Manuscript Development",
-      subtitle: "Training in statistical programming and research manuscript writing.",
-      image: require("./assets/images/certification.png"),
-      imageAlt: "R Logo",
-      footerLink: []
-    }
-  ],
-  display: true // Set false to hide this section, defaults to true
-};
-
-
-// Blogs Section
-
-const blogSection = {
-  title: "Blogs",
-  subtitle:
-    "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
-  blogs: [
-    {
-      url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",
-      title: "Win a Google Assistant Tshirt and $200 in Google Cloud Credits",
-      description:
-        "Do you want to win $200 and Google Assistant Tshirt by creating a Google Assistant Action in less then 30 min?"
-    },
-    {
-      url: "https://medium.com/@saadpasta/why-react-is-the-best-5a97563f423e",
-      title: "Why REACT is The Best?",
-      description:
-        "React is a JavaScript library for building User Interface. It is maintained by Facebook and a community of individual developers and companies."
-    }
-  ],
-  display: false // Set false to hide this section, defaults to true
-};
-
-// Talks Sections
-
-const talkSection = {
-  title: "TALKS",
-  subtitle: emoji(
-    "I LOVE TO SHARE MY LIMITED KNOWLEDGE AND GET A SPEAKER BADGE 😅"
-  ),
-
-  talks: [
-    {
-      title: "Build Actions For Google Assistant",
-      subtitle: "Codelab at GDG DevFest Karachi 2019",
-      slides_url: "https://bit.ly/saadpasta-slides",
-      event_url: "https://www.facebook.com/events/2339906106275053/"
-    }
-  ],
-  display: false // Set false to hide this section, defaults to true
-};
-
-// Podcast Section
-
-const podcastSection = {
-  title: emoji("Podcast 🎙️"),
-  subtitle: "I LOVE TO TALK ABOUT MYSELF AND TECHNOLOGY",
-
-  // Please Provide with Your Podcast embeded Link
-  podcast: [
-    "https://anchor.fm/codevcast/embed/episodes/DevStory---Saad-Pasta-from-Karachi--Pakistan-e9givv/a-a15itvo"
-  ],
-  display: false // Set false to hide this section, defaults to true
-};
-
-// Resume Section
-const resumeSection = {
-  title: "Resume",
-  subtitle: "Feel free to download my resume",
-
-  // Please Provide with Your Podcast embeded Link
-  display: true // Set false to hide this section, defaults to true
-};
-
-const contactInfo = {
-  title: emoji("Contact Me ☎️"),
-  subtitle:
-    "Discuss a project or just want to say hi? My Inbox is open for all.",
-  number: "+2348065631069",
-  email_address: "nzehakujobi@gmail.com"
-};
-
-// Twitter Section
-
-const twitterDetails = {
-  userName: "NzehDaniel", //Replace "twitter" with your twitter username without @
-  display: true // Set true to display this section, defaults to false
-};
-
-const isHireable = true; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
+const certifications = [
+  "Power BI, Data Lead Africa",
+  "ArcGIS and GIS, Data Lead Africa",
+  "R Programming and Manuscript Development, Data Lead Africa",
+  "M&E Fundamentals, Global Health eLearning Center",
+  "Data Quality, Global Health eLearning Center",
+  "Site Improvement Through Monitoring and Evaluation, PEPFAR",
+  "Gender-Based Violence, Jhpiego"
+];
 
 export {
-  illustration,
-  greeting,
-  socialMediaLinks,
-  splashScreen,
-  skillsSection,
-  educationInfo,
-  techStack,
-  workExperiences,
-  openSource,
-  bigProjects,
-  achievementSection,
-  blogSection,
-  talkSection,
-  podcastSection,
-  contactInfo,
-  twitterDetails,
-  isHireable,
-  resumeSection
+  profile,
+  facts,
+  pipeline,
+  focus,
+  projects,
+  moreWork,
+  stack,
+  experience,
+  education,
+  certifications
 };
