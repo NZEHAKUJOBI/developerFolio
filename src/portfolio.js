@@ -74,27 +74,27 @@ const projects = [
     kind: "EMR development",
     context: "Jhpiego RISE project, 2022 to 2023",
     summary:
-      "Feature and maintenance work on the Java EMR used at supported HIV treatment facilities in Taraba State.",
+      "End-to-end development and maintenance of the Java EMR used at supported HIV treatment facilities in Taraba State.",
     points: [
-      "Changed the RADET report and added an archived-services path so quarterly treatment figures stay correct after clean-up",
-      "Wrote the biometric duplicate clean-up and hospital number normalisation used before data migration",
-      "Added the 3HP regimen, TPT completion, TLD as second line and paediatric second-line regimens",
-      "Rebuilt the HTS client details page with next-of-kin fields and input validation, and added PrEP and GeneXpert sample entries",
-      "Loaded TBA and spoke-site data, upgraded versions and wrote the setup guide"
+      "End-to-end development across the EMR's modules: patient registration, HIV testing, clinic, pharmacy, laboratory, biometrics and reporting",
+      "Took features from requirement to release: data model, business logic, screens and report output",
+      "Improved existing modules and data quality ahead of migration to LAMISPlus",
+      "Handled version upgrades, deployment and setup documentation"
     ],
     stack: ["Java", "JSP", "SQL", "NDR XSD"]
   },
   {
     name: "LAMISPlus",
-    kind: "EMR modules and NDR reporting",
+    kind: "EMR module development",
     context: "Jhpiego RISE and HSCL, 2022 to 2026",
     summary:
-      "Module development, deployment and support for the Spring Boot and React EMR that replaced LAMIS 3.",
+      "End-to-end development, deployment and support for the Spring Boot and React EMR that replaced LAMIS 3.",
     points: [
-      "Supported the NDR module that generates patient, HTS, HIV, biometric and PMTCT XML for the National Data Repository",
-      "Ran EMR to NDR concurrence checks and fixed the data differences they found",
-      "Led LAMIS 3 to LAMISPlus migrations and reconciled records across databases with SQL",
-      "Deployed updates and the central sync client across 30+ facilities"
+      "End-to-end module development: backend services, database changes and front-end screens",
+      "Worked across the patient, HIV, HTS, PMTCT, biometric and reporting modules",
+      "Improved existing modules and took part in revamping the application",
+      "National reporting to the NDR, and data concurrence between the EMR and national systems",
+      "Data migration from LAMIS 3, deployment and support across 30+ facilities"
     ],
     stack: ["Java", "Spring Boot", "React", "PostgreSQL"]
   },
@@ -105,11 +105,10 @@ const projects = [
     summary:
       "A web system that turns EMR line lists into the quarterly PEPFAR indicator report and the DATIM flat file, so the figures are calculated the same way every quarter.",
     points: [
-      "Imports RADET, HTS, HTS Index, PMTCT, PrEP, AHD and EAC line lists from Excel and CSV, with validation and import feedback",
-      "Calculates treatment, testing, prevention and viral suppression indicators, including TX_CURR, TX_ML, TX_TB, TB_STAT, TB_PREV, CXCA_SCRN, PMTCT and EID, by age band and sex",
-      "Maps each result to its DATIM data element and category option combo, with facility mapping",
-      "Generates the DATIM flat file as a background job, with status tracking and a download history",
-      "JWT sign-in with roles, rate limiting and a review step before submission"
+      "End-to-end development of the system: database, API and web front end",
+      "Data import, indicator calculation and DATIM export modules, covering treatment, testing, prevention and viral suppression",
+      "Sign-in, user roles and a review step before submission",
+      "Packaged and deployed with Docker"
     ],
     stack: ["C#", "ASP.NET Core", "EF Core", "PostgreSQL", "React", "Docker"]
   },
@@ -120,12 +119,10 @@ const projects = [
     summary:
       "A reporting workspace that sends telehealth and primary health centre data to DHIS2 safely, plus the management dashboard around it.",
     points: [
-      "Every push runs as a dry run first and must pass a live gate before anything is sent",
-      "Versioned indicator definitions replaced hard-coded SQL, with parity tests against the old queries",
-      "Data set and data element builder with sex and age-band breakdowns; unknown values are counted separately and never sent",
-      "A mapping is marked Verified only when every org unit, data element and category option combo exists in DHIS2",
-      "Monthly and weekly schedules with lease-based claiming so nothing is sent twice, and a read-back check on sent jobs",
-      "Deployed the DHIS2 server itself with Docker"
+      "End-to-end development of the DHIS2 reporting workspace: backend services, database and admin screens",
+      "Indicator definitions, DHIS2 mapping, and safe, scheduled sending of data with checks before and after each send",
+      "Management dashboard modules for partner performance, referrals, issue reporting and offline data entry",
+      "Deployment of the dashboard and the DHIS2 server with Docker"
     ],
     stack: ["C#", "ASP.NET Core 8", "EF Core", "PostgreSQL", "React", "Docker"]
   },
@@ -136,10 +133,9 @@ const projects = [
     summary:
       "Dashboards that turn routine programme data into something managers can act on.",
     points: [
-      "EID Dashboard: Early Infant Diagnosis sample tracking with super admin, state admin, facility and lab roles",
-      "Indicator dashboards and data summaries over DHIS2 and LAMISPlus data for state and facility teams",
-      "Power BI performance dashboards used in RISE programme review meetings",
-      "Partner consultation performance and referral tracking on the Mobihealth dashboard"
+      "End-to-end development of dashboards over DHIS2 and EMR data: data models, APIs and front ends",
+      "Role-based access by state, facility and lab",
+      "Power BI dashboards for programme review meetings"
     ],
     stack: ["Node.js", "React", "Power BI", "DHIS2", "SQL"]
   },
